@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.shape.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.scrs.ui.AIGuidanceController" styleClass="main-background">
+    <left>
+        <VBox styleClass="sidebar" prefWidth="240" spacing="15">
+            <VBox alignment="CENTER" spacing="5" style="-fx-padding: 10 20 20 20;">
+                <FontIcon iconLiteral="fas-user-circle" iconSize="48" style="-fx-icon-color: -color-fg-muted;"/>
+                <Label fx:id="userName" text="Welcome!" styleClass="heading-text"/>
+                <Label fx:id="userLevel" styleClass="badge-beginner"/>
+            </VBox>
+            <Separator style="-fx-padding: 0 20; -fx-opacity: 0.2;"/>
+            
+            <VBox spacing="5" style="-fx-padding: 10 0;">
+                <Button fx:id="navDashboard" text="Dashboard" styleClass="sidebar-btn" onAction="#handleNavDashboard">
+                    <graphic><FontIcon iconLiteral="fas-tachometer-alt" style="-fx-icon-color: -color-fg-muted;"/></graphic>
+                </Button>
+                <Button fx:id="navSkills" text="My Skills" styleClass="sidebar-btn" onAction="#handleNavSkills">
+                    <graphic><FontIcon iconLiteral="fas-laptop-code" style="-fx-icon-color: -color-fg-muted;"/></graphic>
+                </Button>
+                <Button fx:id="navInsights" text="Career Insights" styleClass="sidebar-btn" onAction="#handleNavInsights">
+                    <graphic><FontIcon iconLiteral="fas-chart-pie" style="-fx-icon-color: -color-fg-muted;"/></graphic>
+                </Button>
+                <Button fx:id="navAI" text="AI Guidance" styleClass="sidebar-btn-active">
+                    <graphic><FontIcon iconLiteral="fas-robot" style="-fx-icon-color: -color-accent-emphasis;"/></graphic>
+                </Button>
+                <Button fx:id="navResume" text="Resume Maker" styleClass="sidebar-btn" onAction="#handleNavResumeMaker">
+                    <graphic><FontIcon iconLiteral="fas-file-alt" style="-fx-icon-color: -color-fg-muted;"/></graphic>
+                </Button>
+                <Button fx:id="navML" text="ML Predictor" styleClass="sidebar-btn" onAction="#handleNavML">
+                    <graphic><FontIcon iconLiteral="fas-brain" style="-fx-icon-color: -color-fg-muted;"/></graphic>
+                </Button>
+            </VBox>
+            
+            <Region VBox.vgrow="ALWAYS"/>
+            <VBox style="-fx-padding: 20;">
+                <Button fx:id="logoutBtn" text="Logout" styleClass="danger" prefWidth="Infinity" onAction="#handleLogout">
+                    <graphic><FontIcon iconLiteral="fas-sign-out-alt" iconColor="white"/></graphic>
+                </Button>
+            </VBox>
+        </VBox>
+    </left>
+    <center>
+        <VBox spacing="25" style="-fx-padding: 30;" styleClass="edge-to-edge">
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <FontIcon iconLiteral="fas-brain" iconSize="28" style="-fx-icon-color: -color-accent-emphasis;"/>
+                <Label text="AI Career Advisor" styleClass="title-text"/>
+            </HBox>
+            
+            <VBox styleClass="card" VBox.vgrow="ALWAYS" spacing="20">
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <Button fx:id="getGuidanceBtn" text="Get Personalized Career Guidance" styleClass="accent" prefHeight="40" onAction="#handleGetGuidance">
+                        <graphic><FontIcon iconLiteral="fas-magic" iconColor="white"/></graphic>
+                    </Button>
+                    <ProgressIndicator fx:id="loadingIndicator" visible="false" prefWidth="25" prefHeight="25"/>
+                </HBox>
+                
+                <TextArea fx:id="aiResponseArea" wrapText="true" editable="false" VBox.vgrow="ALWAYS"
+                          promptText="Click the button to get AI-powered career guidance..." style="-fx-font-size: 14px; -fx-padding: 10;"/>
+                
+                <Separator style="-fx-opacity: 0.2;"/>
+                
+                <VBox spacing="15">
+                    <Label text="Ask a Custom Question" styleClass="heading-text"/>
+                    <HBox spacing="15">
+                        <TextField fx:id="customQuestionField" promptText="e.g. What certifications should I take for backend?" HBox.hgrow="ALWAYS" prefHeight="40"/>
+                        <Button fx:id="askBtn" text="Ask AI" styleClass="btn-secondary" prefHeight="40" onAction="#handleAskQuestion">
+                            <graphic><FontIcon iconLiteral="fas-paper-plane"/></graphic>
+                        </Button>
+                    </HBox>
+                    <TextArea fx:id="customResponseArea" wrapText="true" editable="false" prefHeight="150" style="-fx-font-size: 14px; -fx-padding: 10;"/>
+                </VBox>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

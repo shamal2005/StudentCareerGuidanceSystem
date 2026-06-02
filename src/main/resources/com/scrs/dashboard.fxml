@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.shape.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.scrs.ui.DashboardController" styleClass="main-background">
+    <left>
+        <VBox styleClass="sidebar" prefWidth="240" spacing="15">
+            <VBox alignment="CENTER" spacing="5" style="-fx-padding: 10 20 20 20;">
+                <FontIcon iconLiteral="fas-user-circle" iconSize="48" style="-fx-icon-color: -color-fg-muted;"/>
+                <Label fx:id="userName" text="Welcome!" styleClass="heading-text"/>
+                <Label fx:id="userLevel" styleClass="badge-beginner"/>
+            </VBox>
+            <Separator style="-fx-padding: 0 20; -fx-opacity: 0.2;"/>
+            
+            <VBox spacing="5" style="-fx-padding: 10 0;">
+                <Button fx:id="navDashboard" text="Dashboard" styleClass="sidebar-btn-active">
+                    <graphic><FontIcon iconLiteral="fas-tachometer-alt" style="-fx-icon-color: -color-accent-emphasis;"/></graphic>
+                </Button>
+                <Button fx:id="navSkills" text="My Skills" styleClass="sidebar-btn" onAction="#handleNavSkills">
+                    <graphic><FontIcon iconLiteral="fas-laptop-code" style="-fx-icon-color: -color-fg-muted;"/></graphic>
+                </Button>
+                <Button fx:id="navInsights" text="Career Insights" styleClass="sidebar-btn" onAction="#handleNavInsights">
+                    <graphic><FontIcon iconLiteral="fas-chart-pie" style="-fx-icon-color: -color-fg-muted;"/></graphic>
+                </Button>
+                <Button fx:id="navAI" text="AI Guidance" styleClass="sidebar-btn" onAction="#handleNavAI">
+                    <graphic><FontIcon iconLiteral="fas-robot" style="-fx-icon-color: -color-fg-muted;"/></graphic>
+                </Button>
+                <Button fx:id="navResume" text="Resume Maker" styleClass="sidebar-btn" onAction="#handleNavResumeMaker">
+                    <graphic><FontIcon iconLiteral="fas-file-alt" style="-fx-icon-color: -color-fg-muted;"/></graphic>
+                </Button>
+                <Button fx:id="navML" text="ML Predictor" styleClass="sidebar-btn" onAction="#handleNavML">
+                    <graphic><FontIcon iconLiteral="fas-brain" style="-fx-icon-color: -color-accent-emphasis;"/></graphic>
+                </Button>
+            </VBox>
+            
+            <Region VBox.vgrow="ALWAYS"/>
+            <VBox style="-fx-padding: 20;">
+                <Button fx:id="logoutBtn" text="Logout" styleClass="danger" prefWidth="Infinity" onAction="#handleLogout">
+                    <graphic><FontIcon iconLiteral="fas-sign-out-alt" iconColor="white"/></graphic>
+                </Button>
+            </VBox>
+        </VBox>
+    </left>
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;" styleClass="edge-to-edge">
+            <VBox spacing="25" style="-fx-padding: 30;">
+                <HBox spacing="25">
+                    <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="15">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <FontIcon iconLiteral="fas-layer-group" iconSize="24" style="-fx-icon-color: -color-accent-emphasis;"/>
+                            <Label text="Total Skills" styleClass="label-text"/>
+                        </HBox>
+                        <Label fx:id="totalSkillsLabel" styleClass="title-text"/>
+                    </VBox>
+                    <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="15">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <FontIcon iconLiteral="fas-star" iconSize="24" style="-fx-icon-color: -color-warning-emphasis;"/>
+                            <Label text="Skill Score" styleClass="label-text"/>
+                        </HBox>
+                        <Label fx:id="skillScoreLabel" styleClass="title-text"/>
+                    </VBox>
+                    <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="15">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <FontIcon iconLiteral="fas-bullseye" iconSize="24" style="-fx-icon-color: -color-success-emphasis;"/>
+                            <Label text="Top Career Match" styleClass="label-text"/>
+                        </HBox>
+                        <Label fx:id="topCareerLabel" styleClass="title-text"/>
+                    </VBox>
+                </HBox>
+                <HBox spacing="25">
+                    <VBox styleClass="card" spacing="15" HBox.hgrow="ALWAYS">
+                        <Label text="Recent Skills" styleClass="heading-text"/>
+                        <ListView fx:id="recentSkillsList" prefHeight="250"/>
+                    </VBox>
+                    <VBox styleClass="card" spacing="15" HBox.hgrow="ALWAYS">
+                        <Label text="Your Progress" styleClass="heading-text"/>
+                        <Label fx:id="progressLabel" styleClass="label-text"/>
+                        <ProgressBar fx:id="progressBar" prefWidth="400" progress="0.0"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

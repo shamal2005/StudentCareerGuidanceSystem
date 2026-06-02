@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.geometry.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.scrs.ui.ResumeMakerController" styleClass="main-background">
+    <left>
+        <VBox styleClass="sidebar" prefWidth="240" spacing="15">
+            <VBox alignment="CENTER" spacing="5" style="-fx-padding: 10 20 20 20;">
+                <FontIcon iconLiteral="fas-user-circle" iconSize="48" style="-fx-icon-color: -color-fg-muted;"/>
+                <Label fx:id="userName" text="Welcome!" styleClass="heading-text"/>
+            </VBox>
+            <Separator style="-fx-padding: 0 20; -fx-opacity: 0.2;"/>
+            
+            <VBox spacing="5" style="-fx-padding: 10 0;">
+                <Button fx:id="navDashboard" text="Dashboard" styleClass="sidebar-btn" onAction="#handleNavDashboard">
+                    <graphic><FontIcon iconLiteral="fas-tachometer-alt" style="-fx-icon-color: -color-fg-muted;"/></graphic>
+                </Button>
+                <Button fx:id="navSkills" text="My Skills" styleClass="sidebar-btn" onAction="#handleNavSkills">
+                    <graphic><FontIcon iconLiteral="fas-laptop-code" style="-fx-icon-color: -color-fg-muted;"/></graphic>
+                </Button>
+                <Button fx:id="navInsights" text="Career Insights" styleClass="sidebar-btn" onAction="#handleNavInsights">
+                    <graphic><FontIcon iconLiteral="fas-chart-pie" style="-fx-icon-color: -color-fg-muted;"/></graphic>
+                </Button>
+                <Button fx:id="navAI" text="AI Guidance" styleClass="sidebar-btn" onAction="#handleNavAI">
+                    <graphic><FontIcon iconLiteral="fas-robot" style="-fx-icon-color: -color-fg-muted;"/></graphic>
+                </Button>
+                <Button fx:id="navResume" text="Resume Maker" styleClass="sidebar-btn-active">
+                    <graphic><FontIcon iconLiteral="fas-file-alt" style="-fx-icon-color: -color-accent-emphasis;"/></graphic>
+                </Button>
+                <Button fx:id="navML" text="ML Predictor" styleClass="sidebar-btn" onAction="#handleNavML">
+                    <graphic><FontIcon iconLiteral="fas-brain" style="-fx-icon-color: -color-fg-muted;"/></graphic>
+                </Button>
+            </VBox>
+            
+            <Region VBox.vgrow="ALWAYS"/>
+            <VBox style="-fx-padding: 20;">
+                <Button fx:id="logoutBtn" text="Logout" styleClass="danger" prefWidth="Infinity" onAction="#handleLogout">
+                    <graphic><FontIcon iconLiteral="fas-sign-out-alt" iconColor="white"/></graphic>
+                </Button>
+            </VBox>
+        </VBox>
+    </left>
+    <center>
+        <VBox spacing="25" style="-fx-padding: 30;" styleClass="edge-to-edge">
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <FontIcon iconLiteral="fas-file-signature" iconSize="28" style="-fx-icon-color: -color-accent-emphasis;"/>
+                <Label text="Resume Maker" styleClass="title-text"/>
+            </HBox>
+
+            <TabPane VBox.vgrow="ALWAYS" tabClosingPolicy="UNAVAILABLE">
+                <Tab text="My Resume">
+                    <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+                        <VBox styleClass="card" spacing="20" style="-fx-padding: 20;">
+                            <HBox spacing="25">
+                                <VBox spacing="15" HBox.hgrow="ALWAYS">
+                                    <Label text="Personal Details" styleClass="heading-text"/>
+                                    <TextField fx:id="nameField" promptText="Full Name" prefHeight="40"/>
+                                    <TextField fx:id="educationField" promptText="Education (e.g. B.Tech Computer Science)" prefHeight="40"/>
+                                    <HBox spacing="15">
+                                        <TextField fx:id="cgpaField" promptText="CGPA (e.g. 3.8)" prefHeight="40" HBox.hgrow="ALWAYS"/>
+                                        <TextField fx:id="githubField" promptText="GitHub Link" prefHeight="40" HBox.hgrow="ALWAYS"/>
+                                    </HBox>
+                                    <TextField fx:id="linkedinField" promptText="LinkedIn Link" prefHeight="40"/>
+                                </VBox>
+                                <VBox spacing="15" alignment="TOP_CENTER" style="-fx-padding: 0 20;">
+                                    <Label text="Profile Photo" styleClass="heading-text"/>
+                                    <ImageView fx:id="profilePhotoView" fitWidth="140" fitHeight="140" styleClass="profile-image"/>
+                                    <Button text="Upload Photo" onAction="#handleUploadPhoto" styleClass="btn-secondary">
+                                        <graphic><FontIcon iconLiteral="fas-camera"/></graphic>
+                                    </Button>
+                                    <Label fx:id="photoPathLabel" text="No file chosen" style="-fx-text-fill: -color-fg-muted; -fx-font-size: 11px;"/>
+                                </VBox>
+                            </HBox>
+                            
+                            <Separator style="-fx-opacity: 0.2;"/>
+                            
+                            <Label text="Professional Summary &amp; Projects" styleClass="heading-text"/>
+                            <TextArea fx:id="experienceArea" promptText="Describe your work experience and key projects..." prefRowCount="5" style="-fx-font-size: 14px; -fx-padding: 10;"/>
+                            
+                            <Label text="Certificates &amp; Awards" styleClass="heading-text"/>
+                            <TextArea fx:id="certificatesArea" promptText="List your certifications (e.g. AWS Certified Developer)..." prefRowCount="4" style="-fx-font-size: 14px; -fx-padding: 10;"/>
+                            
+                            <HBox spacing="15" alignment="CENTER_RIGHT" style="-fx-padding: 10 0 0 0;">
+                                <Label fx:id="statusLabel" text="" styleClass="label-text" style="-fx-text-fill: -color-success-fg;"/>
+                                <Button text="Save Details" onAction="#handleSaveDetails" styleClass="btn-secondary" prefHeight="40">
+                                    <graphic><FontIcon iconLiteral="fas-save"/></graphic>
+                                </Button>
+                                <Button text="Generate PDF Resume" onAction="#handleGeneratePDF" styleClass="accent" prefHeight="40">
+                                    <graphic><FontIcon iconLiteral="fas-file-pdf" iconColor="white"/></graphic>
+                                </Button>
+                            </HBox>
+                        </VBox>
+                    </ScrollPane>
+                </Tab>
+                
+                <Tab text="AI Tailoring">
+                    <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+                        <VBox styleClass="card" spacing="20" style="-fx-padding: 20;">
+                            <Label text="Tailor for a Specific Role" styleClass="heading-text"/>
+                            <Label text="Enter the target company and job details. Our AI will analyze your current resume and suggest an optimized version." styleClass="label-text" style="-fx-opacity: 0.8;"/>
+                            
+                            <HBox spacing="15">
+                                <TextField fx:id="targetCompanyField" promptText="Target Company (e.g. Google)" prefHeight="40" HBox.hgrow="ALWAYS"/>
+                                <TextField fx:id="targetRoleField" promptText="Job Role (e.g. Software Engineer)" prefHeight="40" HBox.hgrow="ALWAYS"/>
+                            </HBox>
+                            <TextArea fx:id="jobDescriptionArea" promptText="Paste Job Description here..." prefRowCount="4" style="-fx-font-size: 14px; -fx-padding: 10;"/>
+                            
+                            <HBox spacing="15" alignment="CENTER_LEFT">
+                                <Button fx:id="optimizeBtn" text="Analyze &amp; Optimize" styleClass="accent" prefHeight="40" onAction="#handleOptimizeResume">
+                                    <graphic><FontIcon iconLiteral="fas-magic" iconColor="white"/></graphic>
+                                </Button>
+                                <ProgressIndicator fx:id="aiLoadingIndicator" visible="false" prefWidth="25" prefHeight="25"/>
+                                <Label fx:id="aiStatusLabel" text="" styleClass="label-text" style="-fx-text-fill: -color-danger-fg;"/>
+                            </HBox>
+
+                            <Separator style="-fx-opacity: 0.2;"/>
+                            
+                            <HBox spacing="20">
+                                <VBox spacing="10" HBox.hgrow="ALWAYS">
+                                    <Label text="Match Score" styleClass="subtitle-text"/>
+                                    <ProgressBar fx:id="matchScoreBar" prefWidth="200" progress="0.0"/>
+                                    <Label fx:id="matchScoreLabel" text="0%" styleClass="label-text"/>
+                                </VBox>
+                                <VBox spacing="10" HBox.hgrow="ALWAYS">
+                                    <Label text="Structure Advice" styleClass="subtitle-text"/>
+                                    <Label fx:id="structureAdviceLabel" wrapText="true" styleClass="label-text" style="-fx-opacity: 0.8;"/>
+                                </VBox>
+                            </HBox>
+                            
+                            <Label text="Missing Keywords to Add" styleClass="subtitle-text"/>
+                            <ListView fx:id="missingKeywordsList" prefHeight="100"/>
+                            
+                            <Label text="AI Rewritten Experience" styleClass="subtitle-text"/>
+                            <TextArea fx:id="rewrittenExperienceArea" editable="false" wrapText="true" prefRowCount="6" style="-fx-font-size: 14px; -fx-padding: 10;"/>
+                            
+                            <HBox alignment="CENTER_RIGHT">
+                                <Button text="Apply AI Suggestion to Resume" onAction="#handleApplyAISuggestion" styleClass="btn-secondary" prefHeight="40">
+                                    <graphic><FontIcon iconLiteral="fas-check"/></graphic>
+                                </Button>
+                            </HBox>
+                        </VBox>
+                    </ScrollPane>
+                </Tab>
+            </TabPane>
+        </VBox>
+    </center>
+</BorderPane>

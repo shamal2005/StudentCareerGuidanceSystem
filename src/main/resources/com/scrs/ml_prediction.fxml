@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.chart.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.scrs.ui.MLPredictionController" styleClass="main-background">
+    <left>
+        <VBox styleClass="sidebar" prefWidth="240" spacing="15">
+            <VBox alignment="CENTER" spacing="5" style="-fx-padding: 10 20 20 20;">
+                <FontIcon iconLiteral="fas-user-circle" iconSize="48" style="-fx-icon-color: -color-fg-muted;"/>
+                <Label fx:id="userName" text="Welcome!" styleClass="heading-text"/>
+            </VBox>
+            <Separator style="-fx-padding: 0 20; -fx-opacity: 0.2;"/>
+            
+            <VBox spacing="5" style="-fx-padding: 10 0;">
+                <Button fx:id="navDashboard" text="Dashboard" styleClass="sidebar-btn" onAction="#handleNavDashboard">
+                    <graphic><FontIcon iconLiteral="fas-tachometer-alt" style="-fx-icon-color: -color-fg-muted;"/></graphic>
+                </Button>
+                <Button fx:id="navSkills" text="My Skills" styleClass="sidebar-btn" onAction="#handleNavSkills">
+                    <graphic><FontIcon iconLiteral="fas-laptop-code" style="-fx-icon-color: -color-fg-muted;"/></graphic>
+                </Button>
+                <Button fx:id="navInsights" text="Career Insights" styleClass="sidebar-btn" onAction="#handleNavInsights">
+                    <graphic><FontIcon iconLiteral="fas-chart-pie" style="-fx-icon-color: -color-fg-muted;"/></graphic>
+                </Button>
+                <Button fx:id="navAI" text="AI Guidance" styleClass="sidebar-btn" onAction="#handleNavAI">
+                    <graphic><FontIcon iconLiteral="fas-robot" style="-fx-icon-color: -color-fg-muted;"/></graphic>
+                </Button>
+                <Button fx:id="navResume" text="Resume Maker" styleClass="sidebar-btn" onAction="#handleNavResumeMaker">
+                    <graphic><FontIcon iconLiteral="fas-file-alt" style="-fx-icon-color: -color-fg-muted;"/></graphic>
+                </Button>
+                <Button fx:id="navML" text="ML Predictor" styleClass="sidebar-btn-active">
+                    <graphic><FontIcon iconLiteral="fas-brain" style="-fx-icon-color: -color-accent-emphasis;"/></graphic>
+                </Button>
+            </VBox>
+            
+            <Region VBox.vgrow="ALWAYS"/>
+            <VBox style="-fx-padding: 20;">
+                <Button fx:id="logoutBtn" text="Logout" styleClass="danger" prefWidth="Infinity" onAction="#handleLogout">
+                    <graphic><FontIcon iconLiteral="fas-sign-out-alt" iconColor="white"/></graphic>
+                </Button>
+            </VBox>
+        </VBox>
+    </left>
+    <center>
+        <StackPane>
+            <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;" styleClass="edge-to-edge">
+                <VBox spacing="25" style="-fx-padding: 30;" alignment="TOP_CENTER">
+                    <VBox spacing="5" alignment="CENTER">
+                        <Label text="ML Career Predictor" styleClass="title-text"/>
+                        <Label text="Powered by Weka Random Forest" styleClass="label-text"/>
+                    </VBox>
+                    
+                    <VBox spacing="15" styleClass="card" alignment="CENTER" maxWidth="700">
+                        <padding>
+                            <Insets top="30" right="30" bottom="30" left="30"/>
+                        </padding>
+                        <FontIcon iconLiteral="fas-brain" iconSize="64" style="-fx-icon-color: -color-accent-emphasis;"/>
+                        <Label text="Analyze Your Profile" styleClass="heading-text" style="-fx-font-size: 24px;"/>
+                        <Label text="Our Machine Learning model evaluates your skills against synthetic industry data to predict your optimal career path with statistical confidence." textAlignment="CENTER" wrapText="true" style="-fx-font-size: 14px; -fx-text-fill: -color-fg-muted;"/>
+                        
+                        <Button fx:id="analyzeBtn" text="Run Analysis" onAction="#handleAnalyze" styleClass="accent" style="-fx-font-size: 16px; -fx-padding: 10 30 10 30;"/>
+                    </VBox>
+                    
+                    <!-- Results section -->
+                    <VBox fx:id="resultsContainer" spacing="20" visible="false" managed="false" maxWidth="700">
+                        <Label text="Prediction Results" styleClass="heading-text"/>
+                        
+                        <VBox styleClass="card" spacing="10" alignment="CENTER">
+                            <Label text="Top Match" styleClass="label-text"/>
+                            <Label fx:id="topMatchLabel" text="-" styleClass="title-text" style="-fx-text-fill: -color-success-emphasis;"/>
+                            <Label fx:id="topConfidenceLabel" text="-" style="-fx-font-size: 18px;"/>
+                        </VBox>
+
+                        <VBox styleClass="card" VBox.vgrow="ALWAYS" minHeight="350">
+                            <Label text="Confidence Breakdown" styleClass="label-text"/>
+                            <BarChart fx:id="predictionChart" animated="true" legendVisible="false" minHeight="250">
+                                <xAxis>
+                                    <CategoryAxis side="BOTTOM" />
+                                </xAxis>
+                                <yAxis>
+                                    <NumberAxis side="LEFT" autoRanging="false" lowerBound="0" upperBound="100" tickUnit="20"/>
+                                </yAxis>
+                            </BarChart>
+                        </VBox>
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+            
+            <!-- Loading Overlay -->
+            <VBox fx:id="loadingOverlay" alignment="CENTER" spacing="20" style="-fx-background-color: rgba(13, 17, 23, 0.8);" visible="false">
+                <ProgressIndicator fx:id="progressIndicator" />
+                <Label text="Training Random Forest Model..." style="-fx-font-size: 18px; -fx-text-fill: white;"/>
+            </VBox>
+        </StackPane>
+    </center>
+</BorderPane>

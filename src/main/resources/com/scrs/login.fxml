@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.shape.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.scrs.ui.LoginController" styleClass="main-background">
+    <center>
+        <VBox alignment="CENTER" spacing="25">
+            <FontIcon iconLiteral="fas-graduation-cap" iconSize="64" style="-fx-icon-color: -color-accent-emphasis;" />
+            <VBox alignment="CENTER" spacing="5">
+                <Label fx:id="appTitle" text="Career Guidance System" styleClass="title-text"/>
+                <Label fx:id="appSubtitle" text="Your AI-powered career advisor" styleClass="subtitle-text"/>
+            </VBox>
+            
+            <VBox styleClass="card" maxWidth="450" spacing="20" alignment="CENTER">
+                <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="classic">
+                    <Tab text="Login">
+                        <VBox spacing="20" alignment="CENTER" style="-fx-padding: 30 20;">
+                            <TextField fx:id="loginUsername" promptText="Username" prefHeight="40"/>
+                            <PasswordField fx:id="loginPassword" promptText="Password" prefHeight="40"/>
+                            <Button fx:id="loginBtn" text="Login" styleClass="accent" prefWidth="Infinity" prefHeight="40" onAction="#handleLogin">
+                                <graphic>
+                                    <FontIcon iconLiteral="fas-sign-in-alt" iconColor="white"/>
+                                </graphic>
+                            </Button>
+                            <Label fx:id="loginError" styleClass="error-text" visible="false"/>
+                        </VBox>
+                    </Tab>
+                    <Tab text="Sign Up">
+                        <VBox spacing="15" alignment="CENTER" style="-fx-padding: 30 20;">
+                            <TextField fx:id="signupUsername" promptText="Username" prefHeight="40"/>
+                            <TextField fx:id="signupEmail" promptText="Email" prefHeight="40"/>
+                            <PasswordField fx:id="signupPassword" promptText="Password" prefHeight="40"/>
+                            <PasswordField fx:id="signupConfirmPassword" promptText="Confirm Password" prefHeight="40"/>
+                            <Button fx:id="signupBtn" text="Create Account" styleClass="accent" prefWidth="Infinity" prefHeight="40" onAction="#handleSignup">
+                                <graphic>
+                                    <FontIcon iconLiteral="fas-user-plus" iconColor="white"/>
+                                </graphic>
+                            </Button>
+                            <Label fx:id="signupMessage" styleClass="label-text" visible="false"/>
+                        </VBox>
+                    </Tab>
+                </TabPane>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

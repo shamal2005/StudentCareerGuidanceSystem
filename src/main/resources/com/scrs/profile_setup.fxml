@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.shape.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.scrs.ui.ProfileSetupController" styleClass="main-background">
+    <center>
+        <VBox alignment="CENTER" spacing="20">
+            <VBox styleClass="card" maxWidth="450" spacing="20" alignment="CENTER" style="-fx-padding: 40;">
+                <FontIcon iconLiteral="fas-user-graduate" iconSize="56" style="-fx-icon-color: -color-accent-emphasis;"/>
+                <Label fx:id="title" text="Complete Your Profile" styleClass="title-text"/>
+                <Label text="Please tell us a bit more about yourself." styleClass="subtitle-text" style="-fx-padding: 0 0 10 0;"/>
+                
+                <TextField fx:id="fullNameField" promptText="Full Name" prefHeight="40"/>
+                <TextField fx:id="departmentField" promptText="Department (e.g. Computer Science)" prefHeight="40"/>
+                <ComboBox fx:id="yearCombo" promptText="Year of Study" prefWidth="450" prefHeight="40"/>
+                
+                <Button fx:id="saveProfileBtn" text="Save Profile" styleClass="accent" prefWidth="Infinity" prefHeight="40" onAction="#handleSaveProfile">
+                    <graphic><FontIcon iconLiteral="fas-save" iconColor="white"/></graphic>
+                </Button>
+                <Label fx:id="profileMessage" styleClass="label-text" style="-fx-text-fill: -color-success-fg;"/>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>
